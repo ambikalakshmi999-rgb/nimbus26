@@ -1,0 +1,110 @@
+{
+  "slug": "nimbus26",
+  "name": "Nimbus26",
+  "layout": "cloud",
+  "category": "SYSTEM OBSERVABILITY",
+  "heading": "Cloud health",
+  "description": "Inspect recent endpoint checks and capture resource usage on the host running Nimbus26.",
+  "tables": {
+    "checks": {
+      "label": "Health checks",
+      "description": "Run an administrator-configured endpoint check and inspect the result.",
+      "fields": {
+        "Target": "text",
+        "Status": "text",
+        "Response": "text",
+        "Latency ms": "number",
+        "Time": "text"
+      },
+      "readonly": true
+    },
+    "host": {
+      "label": "Host snapshots",
+      "description": "Capture memory, uptime and system load from the server running this app.",
+      "fields": {
+        "Host": "text",
+        "Memory %": "number",
+        "Load average": "number",
+        "Uptime hrs": "number",
+        "Time": "text"
+      },
+      "readonly": true
+    }
+  },
+  "samples": {
+    "checks": [
+      [
+        "Status service",
+        "Healthy",
+        "HTTP 200",
+        62,
+        "Example observation"
+      ],
+      [
+        "Object gateway",
+        "Unavailable",
+        "Timed out",
+        3500,
+        "Example observation"
+      ],
+      [
+        "Frontend",
+        "Healthy",
+        "HTTP 204",
+        88,
+        "Example observation"
+      ]
+    ],
+    "host": [
+      [
+        "staging-node",
+        43.2,
+        0.8,
+        48.5,
+        "Example observation"
+      ]
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Endpoint checks",
+      "kind": "checks"
+    },
+    {
+      "label": "Successful checks",
+      "kind": "checks",
+      "field": "Status",
+      "match": "Healthy"
+    },
+    {
+      "label": "Host snapshots",
+      "kind": "host"
+    }
+  ],
+  "report": {
+    "title": "Observed endpoint outcomes",
+    "kind": "checks",
+    "group": "Status"
+  },
+  "recent": "checks",
+  "actions": [
+    {
+      "id": "probe",
+      "label": "Check endpoint",
+      "kind": "checks",
+      "fields": {
+        "Target": "text"
+      },
+      "admin": true
+    },
+    {
+      "id": "snapshot",
+      "label": "Capture host snapshot",
+      "kind": "host",
+      "admin": true
+    }
+  ],
+  "identity": "ALK26",
+  "tagline": "Quiet ambition. Meaningful innovation.",
+  "signature": "Engineered by ALK26."
+}
