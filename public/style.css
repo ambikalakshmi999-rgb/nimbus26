@@ -1,4 +1,4 @@
-body{--accent:#164f58;--ground:#0d1c25;--ink:#20242d;--paper:#fff;--line:#b8bdc5;--muted:#505964;font-family:ui-monospace, monospace}
+body{--accent:#164f58;--ground:#dcecf1;--ink:#20242d;--paper:#fff;--line:#b8bdc5;--muted:#505964;font-family:ui-monospace, monospace}
 
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);line-height:1.55}
@@ -22,4 +22,14 @@ form label{display:grid;gap:.2rem;margin-bottom:.75rem} textarea{min-height:5rem
 .muted,small{color:var(--muted)} header small{color:#fff}.empty{color:var(--muted)}
 @media(max-width:760px){#desk,.monitor,.evidence,.vault,.incident{grid-template-columns:1fr!important}.board{grid-template-columns:repeat(2,minmax(0,1fr))!important}.file{grid-template-columns:1fr!important}#folders button{display:inline-block!important;width:auto!important}}
 @media(max-width:410px){.board{grid-template-columns:1fr!important}}
-body{--paper:#142732;--ink:#e7f3f4;--line:#385360;--muted:#b7cdd2}.monitor{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:1rem}#targets button{display:block;width:100%;text-align:left;margin-bottom:.4rem}.signal{display:flex;flex-wrap:wrap;gap:3px;padding:0;list-style:none}.signal li{height:2rem;width:.55rem;background:#72d8a7}.signal .down{background:#f6a187}.readout{font-size:2rem}.history{padding-left:1.4rem}
+html[data-theme=dark] body{--ground:#0d1c25;--paper:#142732;--ink:#e7f3f4;--line:#385360;--muted:#b7cdd2}.monitor{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:1rem}#targets button{display:block;width:100%;text-align:left;margin-bottom:.4rem}.signal{display:flex;flex-wrap:wrap;gap:3px;padding:0;list-style:none}.signal li{height:2rem;width:.55rem;background:#72d8a7}.signal .down{background:#f6a187}.readout{font-size:2rem}.history{padding-left:1.4rem}
+
+.appearance{display:flex;align-items:center;gap:.4rem;font-size:.85rem}
+.appearance select{padding:.35rem}
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark] body{--ground:#141923;--paper:#202936;--ink:#edf0f3;--muted:#bbc6d2;--line:#526173}
+html[data-theme=dark] .lane,html[data-theme=dark] code,html[data-theme=dark] .ticket[aria-pressed=true]{background:#303c4d}
+html[data-theme=dark] .defect{background:var(--paper)}
+html[data-theme=dark] body{--ground:#0d1c25;--paper:#142732;--ink:#e7f3f4;--line:#385360;--muted:#b7cdd2}
+.signal li{background:#21805b}.signal .down{background:#b24530}
